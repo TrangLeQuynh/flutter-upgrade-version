@@ -78,12 +78,12 @@ class VersionInfo {
 
   /// Converts [instance] to a JSON object.
   Map<String, dynamic> toJson() => <String, dynamic>{
-        'localVersion': _localVersion,
-        'storeVersion': _storeVersion,
-        'appStoreLink': _appStoreLink,
-        'releaseNotes': _releaseNotes,
-        'releaseDate': _releaseDate,
-        'isReviewing': _isReviewing,
-        'canUpdate': _canUpdate,
-      };
+    'localVersion': _localVersion,
+    'storeVersion': _storeVersion,
+    'appStoreLink': _appStoreLink,
+    'releaseNotes': _releaseNotes,
+    'releaseDate': _releaseDate,
+    'isReviewing': _isReviewing,
+    'canUpdate': _canUpdate,
+  };
 }

@@ -15,7 +15,7 @@ enum UpdateAvailability {
   updateAvailable,
 
   ///value: 3
-  developerTriggeredUpdateInProgress
+  developerTriggeredUpdateInProgress,
 }
 
 /// AppUpdateInfo
@@ -116,13 +116,13 @@ class AppUpdateInfo {
 
   /// Converts [instance] to a JSON object.
   Map<String, dynamic> toJson() => <String, dynamic>{
-        'packageName': _packageName,
-        'updateAvailability': _updateAvailability,
-        'immediateAllowed': _immediateAllowed,
-        'flexibleAllowed': _flexibleAllowed,
-        'clientVersionStalenessDays': _clientVersionStalenessDays,
-        'updatePriority': _updatePriority,
-        'availableVersionCode': _availableVersionCode,
-        'installStatus': _installStatus,
-      };
+    'packageName': _packageName,
+    'updateAvailability': _updateAvailability,
+    'immediateAllowed': _immediateAllowed,
+    'flexibleAllowed': _flexibleAllowed,
+    'clientVersionStalenessDays': _clientVersionStalenessDays,
+    'updatePriority': _updatePriority,
+    'availableVersionCode': _availableVersionCode,
+    'installStatus': _installStatus,
+  };
 }

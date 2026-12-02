@@ -28,10 +28,8 @@ enum InAppUpdateErrorCode {
   final String? platformCode;
 
   /// Maps a platform error code to its [InAppUpdateErrorCode], or [unknown].
-  static InAppUpdateErrorCode fromPlatformCode(String code) => values.firstWhere(
-    (value) => value.platformCode == code,
-    orElse: () => unknown,
-  );
+  static InAppUpdateErrorCode fromPlatformCode(String code) => values
+      .firstWhere((value) => value.platformCode == code, orElse: () => unknown);
 }
 
 /// Thrown when an in-app update cannot be started or fails.
@@ -50,5 +48,5 @@ class InAppUpdateException implements Exception {
 
   @override
   String toString() =>
-    'InAppUpdateException(${code.name}, $message${details == null ? '' : ', $details'})';
+      'InAppUpdateException(${code.name}, $message${details == null ? '' : ', $details'})';
 }

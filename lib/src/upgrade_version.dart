@@ -14,20 +14,25 @@ abstract class UpgradeVersion {
   /// Support Only iOS
   //
   // You need to pass country code as param if app is available on specific iTune store.
-  static Future<VersionInfo> getiOSStoreVersion(
-      {required PackageInfo packageInfo, String? regionCode}) async {
+  static Future<VersionInfo> getiOSStoreVersion({
+    required PackageInfo packageInfo,
+    String? regionCode,
+  }) async {
     final id = packageInfo.packageName;
-    final parameters = {
-      "bundleId": id,
-      "country": regionCode,
-    };
+    final parameters = {"bundleId": id, "country": regionCode};
     var uri = Uri.https("itunes.apple.com", "/lookup", parameters);
-    Map<String, dynamic> _storeVersionGet =
-        await getVersion(uri, MethodType.getType);
-    Map<String, dynamic> _storeVersionPost =
-        await getVersion(uri, MethodType.postType);
-    Map<String, dynamic> _storeVersion =
-        await _getAvailableVersion(_storeVersionGet, _storeVersionPost);
+    Map<String, dynamic> _storeVersionGet = await getVersion(
+      uri,
+      MethodType.getType,
+    );
+    Map<String, dynamic> _storeVersionPost = await getVersion(
+      uri,
+      MethodType.postType,
+    );
+    Map<String, dynamic> _storeVersion = await _getAvailableVersion(
+      _storeVersionGet,
+      _storeVersionPost,
+    );
     return VersionInfo(
       localVersion: packageInfo.version,
       storeVersion: _storeVersion['storeVersion'],
@@ -38,7 +43,9 @@ abstract class UpgradeVersion {
 
   /// Call API to get version on Store
   static Future<Map<String, dynamic>> getVersion(
-      Uri uri, MethodType methodType) async {
+    Uri uri,
+    MethodType methodType,
+  ) async {
     try {
       late final http.Response response;
       if (methodType == MethodType.getType) {
@@ -61,7 +68,9 @@ abstract class UpgradeVersion {
 
   /// _getAvailableVersion
   static Future<Map<String, dynamic>> _getAvailableVersion(
-      Map<String, dynamic> body1, Map<String, dynamic> body2) async {
+    Map<String, dynamic> body1,
+    Map<String, dynamic> body2,
+  ) async {
     bool _status1 = UtilService.validateVersion(body1['storeVersion']);
     bool _status2 = UtilService.validateVersion(body2['storeVersion']);
     if (!_status1 && !_status2) return <String, dynamic>{};

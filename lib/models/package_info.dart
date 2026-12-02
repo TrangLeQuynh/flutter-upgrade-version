@@ -71,11 +71,11 @@ class PackageInfo {
 
   /// Json
   Map<String, dynamic> toJson() => <String, dynamic>{
-        'appName': _appName,
-        'packageName': _packageName,
-        'version': _version,
-        'buildNumber': _buildNumber,
-        'languageCode': _languageCode,
-        'regionCode': _regionCode,
-      };
+    'appName': _appName,
+    'packageName': _packageName,
+    'version': _version,
+    'buildNumber': _buildNumber,
+    'languageCode': _languageCode,
+    'regionCode': _regionCode,
+  };
 }

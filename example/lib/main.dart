@@ -35,7 +35,10 @@ class _MyAppState extends State<MyApp> {
     setState(() {});
   }
 
-  Future<void> _startUpdate(InAppUpdateManager manager, AppUpdateType type) async {
+  Future<void> _startUpdate(
+    InAppUpdateManager manager,
+    AppUpdateType type,
+  ) async {
     try {
       await manager.startAnUpdate(type: type);
       debugPrint('The user accepted the update');

@@ -1,4 +1,4 @@
-## Unreleased
+## 2.0.1
 
 * Android: migrates to built-in Kotlin. The `buildscript` block, the `rootProject.allprojects` repositories and the `kotlin-android` plugin are removed, `kotlinOptions` is replaced by `kotlin { compilerOptions { jvmTarget = JVM_17 } }`. Apps on AGP 9 compile the plugin with built-in Kotlin, apps on AGP 8 keep working because Flutter 3.44+ applies the Kotlin Gradle plugin itself
 * Android: use the new DSL (`compileSdk`, `minSdk`)
